@@ -19,10 +19,16 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
   background: radial-gradient(circle at top, #14263d 0%, var(--bg) 60%, #030710 100%);
   color: var(--text);
+  padding: 24px;
+}
+
+.hero,
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
   padding: 24px;
 }
 
@@ -31,14 +37,40 @@ body {
   padding: 24px;
 }
 
-.card {
+.card,
+.auth-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 24px;
   padding: 36px 30px;
   backdrop-filter: blur(18px);
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+.card {
   text-align: center;
+}
+
+.auth-card {
+  width: min(92vw, 460px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.brand-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  font-weight: 700;
+  font-size: 1.2rem;
 }
 
 .eyebrow {
@@ -290,5 +322,10 @@ h1 {
 
   .btn {
     width: 100%;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
