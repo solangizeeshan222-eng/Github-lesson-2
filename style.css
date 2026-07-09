@@ -19,10 +19,16 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
   background: radial-gradient(circle at top, #14263d 0%, var(--bg) 60%, #030710 100%);
   color: var(--text);
+}
+
+.hero,
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
 }
 
 .hero {
@@ -30,14 +36,40 @@ body {
   padding: 24px;
 }
 
-.card {
+.card,
+.auth-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 24px;
   padding: 36px 30px;
   backdrop-filter: blur(18px);
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+.card {
   text-align: center;
+}
+
+.auth-card {
+  width: min(92vw, 460px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.brand-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  font-weight: 700;
+  font-size: 1.2rem;
 }
 
 .eyebrow {
@@ -100,6 +132,69 @@ h1 {
   color: var(--muted);
 }
 
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.field input {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  outline: none;
+}
+
+.field input:focus {
+  border-color: #8ea4ff;
+  box-shadow: 0 0 0 3px rgba(108, 124, 255, 0.2);
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.text-link,
+.back-link {
+  color: #9db0ff;
+  text-decoration: none;
+}
+
+.text-link:hover,
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.btn-full {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
 @media (max-width: 480px) {
   .card {
     padding: 28px 20px;
@@ -111,5 +206,10 @@ h1 {
 
   .btn {
     width: 100%;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
